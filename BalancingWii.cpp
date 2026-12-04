@@ -1,5 +1,4 @@
 #include <avr/io.h>
-
 #include "Arduino.h"
 #include "config.h"
 #include "def.h"
@@ -18,7 +17,7 @@
 
 #include <avr/pgmspace.h>
 
-/*********** RC alias *****************/
+
 
 const char pidnames[] PROGMEM =
   "SPEED;"
@@ -85,7 +84,7 @@ const char boxnames[] PROGMEM = // names for dynamic generation of config GUI
   #endif
 ;
 
-const uint8_t boxids[] PROGMEM = {// permanent IDs associated to boxes. This way, you can rely on an ID number to identify a BOX function.
+const uint8_t boxids[] PROGMEM = {
   0, //"ARM;"
   #if ACC
     1, //"SIMPLE;"
