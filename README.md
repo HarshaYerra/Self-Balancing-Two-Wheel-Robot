@@ -36,7 +36,9 @@ This is the hardware described by the original BalancingWii notes, not a verifie
 | [`Output.cpp`](Output.cpp) | Motor output |
 | [`RX.cpp`](RX.cpp) and [`Serial.cpp`](Serial.cpp) | Receiver and serial interfaces |
 
-> **Build status:** The current [`config.h`](config.h) contains a separate temperature-monitoring sketch rather than the BalancingWii configuration. Treat this repository as a firmware reference, not a ready-to-flash build.
+## Configuration and build status
+
+[`config.h`](config.h) is the upstream BalancingWii reference configuration. It is not a record of the prototype’s EZ-GUI PID settings. This repository is a project and firmware reference, not a standalone Arduino sketch: it does not include the `BalancingWii.ino` entry point. Use the [upstream BalancingWii project](https://github.com/mahowik/BalancingWii) for the complete sketch and setup instructions.
 
 ## Credits and reference notes
 
