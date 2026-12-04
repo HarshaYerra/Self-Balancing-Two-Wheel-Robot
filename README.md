@@ -1,3 +1,45 @@
+# Self-Balancing Two-Wheel Robot
+
+A two-wheel robotics project exploring how a microcontroller can keep an unstable platform upright using motion sensing and feedback control. This repository contains a snapshot of Arduino-based firmware derived from [Mahowik’s BalancingWii](https://github.com/mahowik/BalancingWii), which extends MultiWii 2.3.
+
+## How it balances
+
+A two-wheel robot behaves like an inverted pendulum. When the chassis starts to lean, the controller drives the wheels in the direction of the lean to bring the base back under the robot’s center of mass. The cycle repeats as the IMU measures the resulting motion.
+
+```text
+IMU readings → Tilt estimate → PID controller → Motor drivers → Wheels
+     ↑                                                           │
+     └─────────────────── Chassis motion ────────────────────────┘
+```
+
+## Firmware reference hardware
+
+This is the hardware described by the original BalancingWii notes, not a verified parts list for every build.
+
+| Component | Role |
+| --- | --- |
+| Arduino Nano (ATmega328P) | Runs the balance controller |
+| MPU6050 (GY-521) | Measures acceleration and angular velocity |
+| A4988 drivers and NEMA 17 stepper motors | Drive the two wheels |
+| HC-05 Bluetooth module or compatible RC receiver | Optional steering input |
+
+## Where to look in the code
+
+| File | What it does |
+| --- | --- |
+| [`BalancingWii.cpp`](BalancingWii.cpp) | Main firmware and balance control logic |
+| [`IMU.cpp`](IMU.cpp) and [`Sensors.cpp`](Sensors.cpp) | Motion sensing and attitude estimation |
+| [`Output.cpp`](Output.cpp) | Motor output |
+| [`RX.cpp`](RX.cpp) and [`Serial.cpp`](Serial.cpp) | Receiver and serial interfaces |
+
+> **Build status:** The current [`config.h`](config.h) contains a separate temperature-monitoring sketch rather than the BalancingWii configuration. Treat this repository as a firmware reference, not a ready-to-flash build.
+
+## Credits and reference notes
+
+BalancingWii was developed by **Mahowik**, based on **Alexandre Dubus’s MultiWii 2.3**. The [upstream repository](https://github.com/mahowik/BalancingWii) has the original setup notes and demos. The demos below are from the upstream project.
+
+<details>
+<summary>Original BalancingWii release notes and pinout</summary>
 
 ===================================
 BalancingWii rev 1.0 
@@ -111,3 +153,5 @@ Big thanks for the projects:
    
 
 Enjoy! ;)
+
+</details>
